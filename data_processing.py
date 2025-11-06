@@ -9,6 +9,19 @@ with open(os.path.join(__location__, 'Cities.csv')) as f:
     for r in rows:
         cities.append(dict(r))
 
+# Let's write a function to filter out only items that meet the condition
+# Hint: condition will be associated with an anonymous function, e.x., lamdbda x: max(x)
+def filter(condition, dict_list):
+    temps = []
+    for item in dict_list:
+        if condition(item):
+            temps.append(item)
+        return temps
+    
+# Print all cities in Germany
+filter_list = filter((lambda x: x['country'] == 'Germany'), cities)
+print(filter_list)
+         
 # Print first 5 cities only
 for city in cities[:5]:
     print(city)
